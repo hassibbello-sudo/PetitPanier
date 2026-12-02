@@ -1,6 +1,30 @@
 
 # Compte rendu TP PetitPanier
 
+## Palier 1
+
+1.1 : Le bloc Client, c’est la commande docker sur mon PC, et le bloc Server, c’est le moteur qui fait tourner les conteneurs ; si le Server est absent, c’est que Docker Desktop ou le démon ne répond plus.
+
+1.2 : Dans -p 8080:80, 8080 est le port sur ma machine et 80 est le port dans le conteneur.
+
+1.3 : Pour moi, l’image c’est le modèle qu’on garde sur le disque (nginx:alpine avec docker image ls), et le conteneur c’est l’instance lancée avec docker run (j’ai vu les logs et hostname dans essai, puis après docker rm le conteneur a disparu mais l’image est restée).
+
+Défi Palier 1 : Je ne peux pas mettre les deux nginx sur 8081 parce qu’un seul service à la fois peut utiliser ce port sur mon PC, donc j’ai utilisé 8081 et 8082.
+
+## Palier 2
+
+2.2 :Non, EXPOSE 8080 ne suffit pas pour ouvrir la page dans le navigateur, car ça indique seulement le port utilisé dans le conteneur ; pour y accéder depuis mon PC, il faut aussi publier le port avec -p, par exemple docker run -p 8080:8080
+
+2.3 :Le point à la fin de docker build indique le dossier où se trouvent le Dockerfile et index.html, c’est là que Docker construit l’image.
+On met 8080:8080 parce que notre nginx écoute en 8080 dans le conteneur, pas en 80 comme l’image du palier 1.
+
+2.4 :Après le build, la page affichait encore la 1.0 parce que le conteneur petitpanier tournait toujours avec l’image 1.0, et construire la 2.0 ne change pas un conteneur déjà lancé.
+
+Defi Palier2:Pour passer à la 2.0, j’ai utilisé : docker stop petitpanier, docker rm petitpanier, puis docker run --name petitpanier -d -p 8080:8080 petitpanier:2.0
+
+J'ai relancé docker build sans rien modifier : l’étape COPY est en CACHED et le build dure environ 1,6 s, parce que Docker réutilise les couches déjà calculées ; la première fois dans mon extrait (1,2 s), c’était surtout le FROM en cache et le COPY qu’il fallait refaire.
+
+
 ## Palier 7 — Automatiser
 
 ### 7.1 — Pipeline CI/CD
