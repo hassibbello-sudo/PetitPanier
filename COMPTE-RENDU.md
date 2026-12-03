@@ -166,6 +166,24 @@ Le service PetitPanier possède trois endpoints correspondant à trois adresses 
 | promo-2 | Pod en `CrashLoopBackOff`, avec augmentation des redémarrages | La commande du conteneur affiche une erreur concernant `PROMO_CODE`, puis se termine avec `exit 1` | `kubectl logs <pod-promo-2> --previous` : message `ERREUR : variable PROMO_CODE absente` | Corriger la commande dans `pannes/panne-2.yaml` pour permettre au serveur de démarrer, puis réappliquer le manifeste |
 | promo-3 | Pods `Running` (1/1), mais Service inaccessible | Le sélecteur `app: promo-three` ne correspond pas au label `app: promo-3` des Pods | `kubectl get endpoints promo-3` : aucun endpoint (`<none>`) | Modifier le sélecteur en `app: promo-3`, puis réappliquer le manifeste |
 
+### Preuves du Palier 6
+
+**Promo-1 — Pod opérationnel après correction**
+
+![Preuve promo-1](preuves/palier6/promo1-correction.png)
+
+**Promo-2 — Erreur BackOff**
+
+![Preuve promo-2](preuves/palier6/promo2-erreur.png)
+
+**Promo-2 et Promo-3 — Vérification après correction**
+
+![Vérification](preuves/palier6/verification-promo2-promo3.png)
+
+**Promo-3 — Deux endpoints disponibles**
+
+![Preuve promo-3](preuves/palier6/promo3-endpoints.png)
+
 **Question 6.2 — Pourquoi utiliser --previous ?**
 
 Sans `--previous`, `kubectl logs` affiche les logs du conteneur courant, qui peuvent être vides après un redémarrage. L'option `--previous` permet de consulter les logs de l'instance précédente du conteneur afin d'identifier la cause du crash.
