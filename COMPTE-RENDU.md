@@ -84,6 +84,91 @@ kubectl port-forward service/petitpanier 8080:8080   # terminal 2 → "Version 1
 - [x] Service avec un endpoint
 - [x] Site affiché via port-forward
 
+## Palier 5 — Piloter Kubernetes
+
+### 5.1 — Passer à 3 exemplaires
+
+Le déploiement PetitPanier dispose de 3 Pods opérationnels.
+
+**Résultat observé :**
+- Deployment : `petitpanier`
+- READY : `3/3`
+- UP-TO-DATE : `3`
+- AVAILABLE : `3`
+- Pods : 3 en état `Running`, avec `1/1` conteneur prêt et `0` redémarrage.
+
+**Conclusion :** le déploiement fonctionne avec 3 réplicas disponibles. La répartition sur différents nœuds reste à vérifier avec `kubectl get pods -o wide`.
+
+### 5.2 — Auto-réparation Kubernetes
+
+Les trois Pods observés sont opérationnels et ne présentent aucun redémarrage.
+
+Cependant, les résultats transmis ne montrent pas directement la suppression d'un Pod et sa recréation automatique.
+
+**Explication :** Kubernetes utilise un ReplicaSet pour maintenir l'état désiré. Si un Pod est supprimé, Kubernetes en crée automatiquement un autre pour conserver les 3 réplicas demandés.
+
+**Preuve de l'auto-réparation :** à compléter avec les résultats de l'exercice 5.2.
+
+### 5.3 — Mise à jour et rollback
+
+L'historique du déploiement affiche deux révisions :
+
+| Révision | CHANGE-CAUSE |
+|---|---|
+| 2 | none |
+| 3 | none |
+
+Deux ReplicaSets sont présents :
+- `petitpanier-68bcc7f5c5` : 3 réplicas actifs.
+- `petitpanier-b48fc8b5d` : 0 réplica actif.
+
+**Conclusion :** plusieurs révisions du déploiement existent. Le retour effectif de la version 2.0 à la version 1.0 reste à confirmer par les preuves de l'exercice.
+
+Dans `kubectl set image deployment/petitpanier web=petitpanier:2.0`, `web` désigne le nom du conteneur dont on modifie l'image.
+
+---
+
+## Palier 6 — Diagnostic Kubernetes
+
+### État général du déploiement
+
+Les résultats transmis montrent que l'application PetitPanier est opérationnelle :
+
+- Deployment : `petitpanier`
+- READY : `3/3`
+- UP-TO-DATE : `3`
+- AVAILABLE : `3`
+- Pods : 3 en état `Running`.
+- RESTARTS : `0` pour les trois Pods.
+
+### Vérification du service
+
+Commande de contrôle : `kubectl get endpoints petitpanier`
+
+**Résultat :**
+
+```text
+NAME          ENDPOINTS
+petitpanier   10.244.0.13:8080,10.244.0.14:8080,10.244.0.15:8080
+```
+
+Le service PetitPanier possède trois endpoints correspondant à trois adresses de Pods sur le port 8080.
+
+**Conclusion :** le déploiement principal est opérationnel et le service dispose de trois endpoints. En revanche, ces résultats ne prouvent pas encore la résolution des trois pannes demandées dans le Palier 6.
+
+### Tableau de diagnostic des pannes
+
+| Panne | Symptôme | Hypothèse | Commande de preuve et résultat | Correction |
+|---|---|---|---|---|
+| promo-1 | À compléter | À compléter | À compléter | À compléter |
+| promo-2 | À compléter | À compléter | À compléter | À compléter |
+| promo-3 | À compléter | À compléter | À compléter | À compléter |
+
+**Question 6.2 :** à compléter avec les résultats de `kubectl logs --previous`.
+
+**Question 6.3 :** à compléter avec le diagnostic du Service `promo-3` et les endpoints observés.
+
+
 ## Palier 7 — Automatiser
 
 ### 7.1 — Pipeline CI/CD
