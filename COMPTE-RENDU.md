@@ -1,6 +1,7 @@
 
 # Compte rendu TP PetitPanier
-
+Fichiers livrés : `compose.yaml`, `k8s/deployment.yaml`, `k8s/service.yaml`
+(le `Dockerfile` et `index.html` viennent de la partie A).
 ## Palier 1
 
 1.1 : Le bloc Client, c’est la commande docker sur mon PC, et le bloc Server, c’est le moteur qui fait tourner les conteneurs ; si le Server est absent, c’est que Docker Desktop ou le démon ne répond plus.
