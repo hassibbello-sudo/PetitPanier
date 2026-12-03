@@ -170,19 +170,19 @@ Le service PetitPanier possède trois endpoints correspondant à trois adresses 
 
 **Promo-1 — Pod opérationnel après correction**
 
-![Preuve promo-1](preuves/palier6/promo1-correction.png)
+![Preuve promo-1](preuves/palier6/promo1-correction.png.jpeg)
 
 **Promo-2 — Erreur BackOff**
 
-![Preuve promo-2](preuves/palier6/promo2-erreur.png)
+![Preuve promo-2](preuves/palier6/promo2-erreur.png.jpeg)
 
 **Promo-2 et Promo-3 — Vérification après correction**
 
-![Vérification](preuves/palier6/verification-promo2-promo3.png)
+![Vérification](preuves/palier6/verification-promo2-promo3.png.jpeg)
 
 **Promo-3 — Deux endpoints disponibles**
 
-![Preuve promo-3](preuves/palier6/promo3-endpoints.png)
+![Preuve promo-3](preuves/palier6/promo3-endpoints.png.jpeg)
 
 **Question 6.2 — Pourquoi utiliser --previous ?**
 
