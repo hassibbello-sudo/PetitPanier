@@ -108,11 +108,11 @@ L'identifiant du commit permet d'identifier précisément chaque version d'une i
 
 **Workflow proposé :**
 
-Webhook GitLab → IF (statut = failed) → Slack (#petitpanier-ops)
+Webhook GitHub → IF (statut = failed) → Slack (#petitpanier-ops)
 
 **Description des nœuds :**
 
-1. Webhook GitLab : reçoit les informations sur l'état du pipeline CI/CD.
+1. Webhook GitHub : reçoit les informations sur l'état du pipeline CI/CD.
 2. IF : vérifie si le déploiement a échoué (statut = failed).
 3. Slack : si la condition est vraie, envoie une notification dans le canal #petitpanier-ops. Sinon, le workflow se termine sans envoyer de message.
 
