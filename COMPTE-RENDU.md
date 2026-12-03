@@ -156,17 +156,24 @@ Le service PetitPanier possède trois endpoints correspondant à trois adresses 
 
 **Conclusion :** le déploiement principal est opérationnel et le service dispose de trois endpoints. En revanche, ces résultats ne prouvent pas encore la résolution des trois pannes demandées dans le Palier 6.
 
-### Tableau de diagnostic des pannes
+## Palier 6 — Diagnostic Kubernetes
+
+### Tableau de diagnostic
 
 | Panne | Symptôme | Hypothèse | Commande de preuve et résultat | Correction |
 |---|---|---|---|---|
-| promo-1 | À compléter | À compléter | À compléter | À compléter |
-| promo-2 | À compléter | À compléter | À compléter | À compléter |
-| promo-3 | À compléter | À compléter | À compléter | À compléter |
+| promo-1 | Pod en `ImagePullBackOff` (0/1) | Image introuvable à cause d'un tag incorrect (`petitpanier:1.O`) ou d'une image absente du nœud kind | `kubectl describe pod <pod-promo-1>` : erreur de récupération de l'image | Corriger le tag en `petitpanier:1.0`, charger l'image dans kind si nécessaire, puis réappliquer le manifeste |
+| promo-2 | Pod en `CrashLoopBackOff`, avec augmentation des redémarrages | La commande du conteneur affiche une erreur concernant `PROMO_CODE`, puis se termine avec `exit 1` | `kubectl logs <pod-promo-2> --previous` : message `ERREUR : variable PROMO_CODE absente` | Corriger la commande dans `pannes/panne-2.yaml` pour permettre au serveur de démarrer, puis réappliquer le manifeste |
+| promo-3 | Pods `Running` (1/1), mais Service inaccessible | Le sélecteur `app: promo-three` ne correspond pas au label `app: promo-3` des Pods | `kubectl get endpoints promo-3` : aucun endpoint (`<none>`) | Modifier le sélecteur en `app: promo-3`, puis réappliquer le manifeste |
 
-**Question 6.2 :** à compléter avec les résultats de `kubectl logs --previous`.
+** Question 6.2 — Pourquoi utiliser --previous ?
 
-**Question 6.3 :** à compléter avec le diagnostic du Service `promo-3` et les endpoints observés.
+Sans `--previous`, `kubectl logs` affiche les logs du conteneur courant, qui peuvent être vides après un redémarrage. L'option `--previous` permet de consulter les logs de l'instance précédente du conteneur afin d'identifier la cause du crash.
+
+** Question 6.3 — Pourquoi les Pods sont Running, mais le site inaccessible ?
+
+Les Pods sont bien en fonctionnement, mais le sélecteur du Service (`app: promo-three`) ne correspond pas au label des Pods (`app: promo-3`). Le Service ne trouve donc aucun endpoint vers lequel diriger les requêtes. La correction consiste à aligner le sélecteur du Service avec les labels des Pods.
+
 
 
 ## Palier 7 — Automatiser
