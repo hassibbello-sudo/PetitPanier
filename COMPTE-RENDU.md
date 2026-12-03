@@ -101,8 +101,6 @@ L'objectif est d'automatiser les étapes de construction, de vérification et de
 
 L'identifiant du commit permet d'identifier précisément chaque version d'une image Docker. Contrairement à `latest`, il garantit la traçabilité et facilite le retour à une version précédente en cas de problème, comme lors du rollback du palier 5.3.
 
-**Remarque :** Dans ce TP, `kind load` remplace localement l'étape de mise à disposition de l'image. Dans un véritable pipeline CI/CD, cette étape utiliserait un registre d'images avec `docker push`.
-
 
 ### 7.2 — Workflow n8n
 
