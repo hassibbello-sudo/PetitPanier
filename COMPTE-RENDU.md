@@ -236,13 +236,19 @@ Les identifiants et tokens de connexion sont stockés dans les Credentials de n8
 
 ### 7.3 — Nettoyage
 
-Le nettoyage consiste à supprimer les ressources Kubernetes avec `kubectl delete -f k8s/`, puis le cluster local avec `kind delete cluster --name petitpanier`.
+Les ressources Kubernetes et le cluster local
+PetitPanier ont été supprimés.
 
-La commande `kind get clusters` permet ensuite de vérifier que le cluster PetitPanier n'existe plus.
+Commandes exécutées :
+- kubectl delete -f k8s/
+- kind delete cluster --name petitpanier
+- kind get clusters
+- docker compose down
 
-Enfin, `docker compose down` permet d'arrêter et de supprimer les ressources Docker Compose du projet, tout en conservant les fichiers et les images Docker.
+Résultat : le cluster petitpanier n'apparaît
+plus dans la liste des clusters kind.
 
-**Résultat :** en attente de confirmation de l'exécution sur l'environnement du groupe.
+![Preuve du nettoyage](preuves/palier7/palier7-nettoyag.png)
 
 ### Synthèse finale — CI/CD, n8n et nettoyage
 
