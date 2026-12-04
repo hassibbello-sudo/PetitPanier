@@ -252,5 +252,52 @@ plus dans la liste des clusters kind.
 
 ### Synthèse finale — CI/CD, n8n et nettoyage
 
-À compléter.
+Ce TP nous a permis de découvrir les principales étapes du déploiement et de l'automatisation d'une application avec Docker, Docker Compose et Kubernetes.
 
+**1. Automatisation avec CI/CD**
+
+Nous avons identifié les quatre étapes principales d'un pipeline CI/CD : build, test, publish et deploy.
+
+- **Build :** construire une image Docker de l'application PetitPanier.
+- **Test :** vérifier le bon fonctionnement de l'application avant son déploiement.
+- **Publish :** rendre l'image disponible pour l'environnement de déploiement, notamment avec `kind load` dans notre cluster local.
+- **Deploy :** déployer l'application sur Kubernetes à l'aide de `kubectl apply -f k8s/`.
+
+L'utilisation d'un identifiant de commit Git pour taguer les images permet d'assurer la traçabilité des versions et de faciliter le retour en arrière (rollback) en cas de problème.
+
+**2. Automatisation des alertes avec n8n**
+
+Nous avons conçu un workflow n8n permettant d'alerter automatiquement l'équipe DevOps lorsqu'un pipeline de déploiement échoue.
+
+Le workflow proposé est le suivant :
+
+**Webhook GitHub → IF (statut = failed) → Notification Slack (#petitpanier-ops)**
+
+Cette automatisation permet de détecter les échecs et de prévenir rapidement l'équipe afin qu'elle puisse intervenir.
+
+Les identifiants et tokens d'accès doivent être conservés dans le gestionnaire sécurisé des credentials de n8n et non directement dans le code source.
+
+**3. Nettoyage de l'environnement**
+
+Le nettoyage du cluster Kubernetes local a été préparé à travers les commandes suivantes :
+
+```bash
+kubectl delete -f k8s/
+kind delete cluster --name petitpanier
+kind get clusters
+docker compose down
+```
+
+Ces commandes permettent de supprimer les ressources Kubernetes, de détruire le cluster local et d'arrêter les éventuels services Docker Compose, tout en conservant les fichiers du projet et les images Docker.
+
+La vérification finale consiste à s'assurer que le cluster `petitpanier` n'apparaît plus dans le résultat de `kind get clusters`.
+
+**4. Bilan général**
+
+Ce TP nous a permis de comprendre le cycle de vie d'une application conteneurisée, depuis la création de son image Docker jusqu'à son déploiement dans Kubernetes.
+
+Nous avons également étudié la gestion de plusieurs réplicas, l'auto-réparation des Pods, les mises à jour, les rollbacks et le diagnostic des pannes.
+
+Enfin, le Palier 7 nous a permis de comprendre comment intégrer ces opérations dans un pipeline CI/CD et comment utiliser n8n pour automatiser la surveillance des déploiements.
+
+**Conclusion :** l'association de Docker, Kubernetes, CI/CD et n8n contribue à rendre les déploiements plus reproductibles, plus fiables et plus faciles à superviser, tout en réduisant les interventions manuelles.
